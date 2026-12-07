@@ -26,19 +26,19 @@ jobs:
       GPG_KEY_ID: ${{ secrets.GPG_KEY_ID }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Get tags
         run: git fetch --tags origin
 
       - name: Setup java environment
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: 'corretto'
           java-version: '21'
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
 
@@ -52,7 +52,7 @@ jobs:
 
       - name: Create release PR if new changesets are present
         id: changesets
-        uses: changesets/action@v2
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2
         with:
           pr-title: 'New Release'
           commit-message: 'Release new version'
@@ -107,12 +107,12 @@ jobs:
       GPG_KEY_ID: ${{ secrets.GPG_KEY_ID }}
     steps:
       - name: Checkout release tag
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.stage.outputs.tag }}
 
       - name: Setup java environment
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: 'corretto'
           java-version: '21'
