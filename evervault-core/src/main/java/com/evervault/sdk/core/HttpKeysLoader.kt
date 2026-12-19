@@ -67,13 +67,17 @@ internal class HttpKeysLoader(private val url: String) {
         return CageKey(
             ecdhP256Key = cageKeyBody.ecdhP256Key,
             ecdhP256KeyUncompressed = cageKeyBody.ecdhP256KeyUncompressed,
-            isDebugMode = response.headers["X-Evervault-Inputs-Debug-Mode"] == "true"
+            isDebugMode = response.headers["X-Evervault-Inputs-Debug-Mode"] == "true",
+            ecdhP384Key = cageKeyBody.ecdhP384Key,
+            ecdhP384KeyUncompressed = cageKeyBody.ecdhP384KeyUncompressed
         )
     }
 }
 
 @Serializable
 private data class CageKeyBody(
-    val ecdhP256Key: String,
-    val ecdhP256KeyUncompressed: String
+    val ecdhP256Key: String? = null,
+    val ecdhP256KeyUncompressed: String? = null,
+    val ecdhP384Key: String? = null,
+    val ecdhP384KeyUncompressed: String? = null
 )

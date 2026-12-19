@@ -43,7 +43,8 @@ class BasicTest {
         val encryptedImage = Evervault.shared.encrypt(imageData)
         assertNotNull(encryptedImage)
         val encryptedImageData = encryptedImage as ByteArray
-        assertEquals(22212, encryptedImageData.size)
+        // The default curve is P-384. Its ephemeral key is 49 bytes, and a P-256 key is 33 bytes.
+        assertEquals(22228, encryptedImageData.size)
         writeFile(encryptedImageData)
     }
 }

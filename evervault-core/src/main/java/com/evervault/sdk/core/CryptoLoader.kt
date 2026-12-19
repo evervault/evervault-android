@@ -1,6 +1,7 @@
 package com.evervault.sdk.core
 
 import com.evervault.sdk.Config
+import com.evervault.sdk.core.exceptions.MissingCurveKeyException
 import com.evervault.sdk.core.format.R1StdEncryptionFormatter
 import com.evervault.sdk.core.keys.CageKey
 import com.evervault.sdk.core.keys.SharedSecretDeriver
@@ -57,8 +58,10 @@ internal class CryptoLoader(
             http.loadKeys()
         }
 
-        val generated = sharedSecretDeriver.deriveSharedSecret(cageKey)
-        val teamKeyPublic = Base64.decode(cageKey.ecdhP256Key)
+        val curve = config.encryption.curve
+        val (compressedAppKey, uncompressedAppKey) = cageKey.keysFor(curve) ?: throw MissingCurveKeyException(curve)
+        val generated = sharedSecretDeriver.deriveSharedSecret(uncompressedAppKey, curve)
+        val teamKeyPublic = Base64.decode(compressedAppKey)
 
         val sharedKey = generated.sharedKey
         val generatedEcdhKey = generated.generatedEcdhKey
@@ -67,7 +70,8 @@ internal class CryptoLoader(
 
         return Crypto(
             encryptionFormatter = R1StdEncryptionFormatter(
-                evVersion = config.encryption.evVersion,
+                evVersion = curve.evVersion,
+                fileVersionNumber = curve.fileVersionNumber,
                 publicKey = generatedEcdhKey,
                 isDebug = isDebugMode
             ),

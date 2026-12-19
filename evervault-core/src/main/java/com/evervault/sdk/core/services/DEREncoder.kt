@@ -1,11 +1,11 @@
 package com.evervault.sdk.core.services
 
 import com.evervault.sdk.core.exceptions.Asn1EncodingException
-import com.evervault.sdk.core.models.Secp256r1Constants
+import com.evervault.sdk.core.models.CurveConstants
 import com.evervault.sdk.core.utils.HexHandler
 
-internal class DEREncoder(constants: Secp256r1Constants) {
-    protected val curveValues: Secp256r1Constants
+internal class DEREncoder(constants: CurveConstants) {
+    protected val curveValues: CurveConstants
 
     init {
         curveValues = constants

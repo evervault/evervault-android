@@ -22,9 +22,10 @@ class HttpKeysLoaderTest {
             context = "default"
         )
         val cageKey = http.loadKeys()
-        assertEquals(
-            cageKey,
-            CageKey(publicKey = cageKey.ecdhP256KeyUncompressed, isDebugMode = cageKey.isDebugMode)
-        )
+        val p256Key = CageKey(publicKey = cageKey.ecdhP256KeyUncompressed!!, isDebugMode = cageKey.isDebugMode)
+        assertEquals(cageKey.ecdhP256Key, p256Key.ecdhP256Key)
+
+        val p384Key = CageKey(publicKey = cageKey.ecdhP384KeyUncompressed!!, isDebugMode = cageKey.isDebugMode)
+        assertEquals(cageKey.ecdhP384Key, p384Key.ecdhP384Key)
     }
 }

@@ -65,7 +65,8 @@ class Evervault private constructor() {
             teamId = teamId,
             appId = appId,
             configUrls = customConfig?.urls ?: ConfigUrls(),
-            publicKey = customConfig?.publicKey
+            publicKey = customConfig?.publicKey,
+            curve = customConfig?.curve ?: Curve.DEFAULT
         )
         this.client = Client(config, config.http, customConfig?.isDebugMode)
     }
@@ -217,9 +218,14 @@ data class CustomConfig(
     var urls: ConfigUrls? = null,
 
     /**
-     * A public key to be used for encryption.
+     * A public key to be used for encryption. It must be a key on [curve].
      */
-    var publicKey: String? = null
+    var publicKey: String? = null,
+
+    /**
+     * The elliptic curve to encrypt with. Default is [Curve.P384]. The app's keys must include a key on this curve.
+     */
+    var curve: Curve = Curve.DEFAULT
 )
 
 sealed class EvervaultException(message: String) : RuntimeException(message) {

@@ -10,7 +10,8 @@ import kotlin.io.encoding.ExperimentalEncodingApi
 internal class R1StdEncryptionFormatter(
     private val evVersion: String,
     private val publicKey: ByteArray,
-    private val isDebug: Boolean
+    private val isDebug: Boolean,
+    private val fileVersionNumber: Byte = 0x03
 ): EncryptionFormatter {
 
     @OptIn(ExperimentalEncodingApi::class)
@@ -21,9 +22,11 @@ internal class R1StdEncryptionFormatter(
 
     override fun formatFile(keyIv: ByteArray, encryptedData: ByteArray): ByteArray {
         val evEncryptedFileIdentifier: ByteArray = byteArrayOf(0x25, 0x45, 0x56, 0x45, 0x4e, 0x43)
-        val versionNumber: ByteArray = byteArrayOf(0x03)
-        val offsetToData: ByteArray = byteArrayOf(0x37, 0x00)
+        val versionNumber: ByteArray = byteArrayOf(fileVersionNumber)
         val flags: ByteArray = byteArrayOf(0x00)
+        // Little-endian. It is 55 for a P-256 key (33 bytes) and 71 for a P-384 key (49 bytes).
+        val dataOffset = evEncryptedFileIdentifier.size + versionNumber.size + 2 + publicKey.size + keyIv.size + flags.size
+        val offsetToData: ByteArray = byteArrayOf((dataOffset and 0xFF).toByte(), (dataOffset shr 8).toByte())
 
         val fileContents = evEncryptedFileIdentifier + versionNumber + offsetToData + publicKey + keyIv + flags + encryptedData
 
