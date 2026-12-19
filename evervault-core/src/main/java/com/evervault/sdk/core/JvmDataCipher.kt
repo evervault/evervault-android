@@ -47,7 +47,8 @@ internal class JvmDataCipher(
         cipher.init(true, parameters)
 
         var cipherData = data
-        if (!(dataType == "ByteArray" && dataType == null)) {
+        // Files (no data type, or ByteArray) have no metadata: the backend returns their bytes as they are.
+        if (dataType != "ByteArray" && dataType != null) {
             var metadata = generateMetadata(role)
             val metaDataOffset = generateMetadataOffset(metadata)
             cipherData = concatenateNByteArrays(listOf(metaDataOffset, metadata, data))

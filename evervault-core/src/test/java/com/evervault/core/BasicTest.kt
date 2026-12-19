@@ -43,7 +43,8 @@ class BasicTest {
         val encryptedImage = Evervault.shared.encrypt(imageData)
         assertNotNull(encryptedImage)
         val encryptedImageData = encryptedImage as ByteArray
-        assertEquals(22212, encryptedImageData.size)
+        // The file format adds 59 bytes (header, ephemeral key, IV, flags, CRC32) and the GCM tag adds 16.
+        assertEquals(22197, encryptedImageData.size)
         writeFile(encryptedImageData)
     }
 }
