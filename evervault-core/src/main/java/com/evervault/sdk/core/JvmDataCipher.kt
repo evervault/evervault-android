@@ -117,7 +117,7 @@ private fun generateMetadata(role: String?): ByteArray {
     // "eo" (encryption origin) => 12 (Android SDK)
     buffer.add(0xA2.toByte())
     buffer.addAll("eo".toByteArray().toList())
-    buffer.add(10.toByte())
+    buffer.add(12.toByte())
 
     // "et" (encryption timestamp) => current time
     buffer.add(0xA2.toByte())
