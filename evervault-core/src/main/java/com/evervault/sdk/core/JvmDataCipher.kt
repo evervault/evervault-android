@@ -137,9 +137,10 @@ private fun generateMetadataOffset(metadata: ByteArray): ByteArray {
 
 private fun getCurrentEpochTimestampByteArray(): ByteArray {
     val timestamp = System.currentTimeMillis() / 1000
+    // MessagePack writes a uint32 big-endian.
     val buffer = ByteBuffer.allocate(4)
 
-    buffer.order(ByteOrder.LITTLE_ENDIAN)
+    buffer.order(ByteOrder.BIG_ENDIAN)
 
     buffer.putInt(timestamp.toInt())
 
