@@ -1,5 +1,6 @@
 package com.evervault.sdk.test
 
+import com.evervault.sdk.Curve
 import com.evervault.sdk.EncryptionConfig
 import com.evervault.sdk.EvervaultFactory
 import com.evervault.sdk.core.DataCipher
@@ -18,7 +19,7 @@ class JVMDataCipherTest {
     private val key = CageKey("BF1/Mo85D7t/XvC3I+YYpJvP+OsSyxIbSrhtDhg1SClQ2xdoyGpXYrplO/f8AZ+7cGkUnMF3tzSfLC5Io8BuNyw=")
     private val sharedSecretDeriver = EvervaultFactory.createSharedSecretDeriver()
     private val dataCipherFactory = EvervaultFactory.createDataCipherFactory()
-    private val config =  EncryptionConfig()
+    private val config =  EncryptionConfig(curve = Curve.P256)
 
     lateinit var sharedSecret: GeneratedSharedKey
     lateinit var teamKeyPublic: ByteArray
@@ -27,8 +28,8 @@ class JVMDataCipherTest {
     @OptIn(ExperimentalEncodingApi::class)
     @BeforeTest
     fun setup() {
-        sharedSecret = sharedSecretDeriver.deriveSharedSecret(key)
-        teamKeyPublic = Base64.decode(key.ecdhP256Key)
+        sharedSecret = sharedSecretDeriver.deriveSharedSecret(key.ecdhP256KeyUncompressed!!, Curve.P256)
+        teamKeyPublic = Base64.decode(key.ecdhP256Key!!)
         dataCipher = dataCipherFactory.createCipher(teamKeyPublic, sharedSecret.generatedEcdhKey, sharedSecret.sharedKey, true, config)
     }
 

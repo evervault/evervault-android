@@ -75,7 +75,7 @@ internal class JvmDataCipher(
             dataTypeNumber = 2;
         }
 
-        val versionNumber = 1; // Android SDK only has QkTC
+        val versionNumber = config.curve.aadVersionNumber
 
         var configurationByte = if (isDebugMode) byteArrayOf(0x00) else byteArrayOf((0x00 or (dataTypeNumber shl 4) or versionNumber).toByte());
         val aad: ByteArray = configurationByte + ephemeralPublicKey + ecdhTeamKey;
